@@ -1,59 +1,62 @@
 {
-	"name": "n8n-nodes-findest",
-	"version": "0.1.0",
-	"description": "n8n nodes for Findest: trigger on every email attachment Findest archives, and send any file to Findest to be classified by AI and filed in Google Drive, OneDrive or Dropbox.",
-	"license": "MIT",
-	"homepage": "https://findest.site/api",
-	"keywords": [
-		"n8n-community-node-package",
-		"findest",
-		"email attachments",
-		"google drive",
-		"onedrive",
-		"dropbox",
-		"documents",
-		"document classification"
-	],
-	"author": {
-		"name": "Findest",
-		"email": "hello@findest.site"
-	},
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/siglox/n8n-nodes-findest.git"
-	},
-	"scripts": {
-		"build": "n8n-node build",
-		"build:watch": "tsc --watch",
-		"dev": "n8n-node dev",
-		"lint": "n8n-node lint",
-		"lint:fix": "n8n-node lint --fix",
-		"release": "n8n-node release",
-		"prepublishOnly": "n8n-node prerelease"
-	},
-	"files": [
-		"dist",
-		"!dist/**/*.tsbuildinfo"
-	],
-	"n8n": {
-		"n8nNodesApiVersion": 1,
-		"strict": true,
-		"credentials": [
-			"dist/credentials/FindestApi.credentials.js"
-		],
-		"nodes": [
-			"dist/nodes/Findest/Findest.node.js",
-			"dist/nodes/Findest/FindestTrigger.node.js"
-		]
-	},
-	"devDependencies": {
-		"@n8n/node-cli": "1.5.5",
-		"eslint": "9.39.4",
-		"prettier": "3.8.3",
-		"release-it": "21.2.0",
-		"typescript": "5.9.3"
-	},
-	"peerDependencies": {
-		"n8n-workflow": "*"
-	}
+  "name": "n8n-nodes-findest",
+  "version": "0.1.0",
+  "description": "n8n nodes for Findest: trigger on every email attachment Findest archives, and send any file to Findest to be classified by AI and filed in Google Drive, OneDrive or Dropbox.",
+  "license": "MIT",
+  "homepage": "https://findest.site/api",
+  "keywords": [
+    "n8n-community-node-package",
+    "findest",
+    "email attachments",
+    "google drive",
+    "onedrive",
+    "dropbox",
+    "documents",
+    "document classification"
+  ],
+  "author": {
+    "name": "Findest",
+    "email": "hello@findest.site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siglox/n8n-nodes-findest.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/FindestApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Findest/Findest.node.js",
+      "dist/nodes/Findest/FindestTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.5.5",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
