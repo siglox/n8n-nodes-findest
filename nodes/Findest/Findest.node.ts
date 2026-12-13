@@ -104,22 +104,31 @@ export class Findest implements INodeType {
 					'Name of the binary property with the file: PDF, image, .docx, .xlsx, .txt or .csv, up to 25 MB. Gmail, Outlook and IMAP triggers put attachments in attachment_0, attachment_1, and so on.',
 			},
 			{
-				displayName: 'Rule Name or ID',
-				name: 'ruleId',
-				type: 'options',
-				typeOptions: { loadOptionsMethod: 'getRules' },
-				default: '',
+				displayName: 'Additional Fields',
+				name: 'additionalFields',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
 				displayOptions: { show: { resource: ['document'], operation: ['archive'] } },
-				description:
-					'Leave empty and the AI picks the matching rule. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-			},
-			{
-				displayName: 'File Name',
-				name: 'fileName',
-				type: 'string',
-				default: '',
-				displayOptions: { show: { resource: ['document'], operation: ['archive'] } },
-				description: 'Overrides the file name of the binary data. Findest renames the file when it archives it.',
+				options: [
+					{
+						displayName: 'File Name',
+						name: 'fileName',
+						type: 'string',
+						default: '',
+						description:
+							'Overrides the file name of the binary data. Findest renames the file when it archives it.',
+					},
+					{
+						displayName: 'Rule Name or ID',
+						name: 'ruleId',
+						type: 'options',
+						typeOptions: { loadOptionsMethod: 'getRules' },
+						default: '',
+						description:
+							'Leave empty and the AI picks the matching rule. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+					},
+				],
 			},
 			// Get
 			{
@@ -132,12 +141,21 @@ export class Findest implements INodeType {
 			},
 			// Get many
 			{
-				displayName: 'Status',
-				name: 'status',
-				type: 'options',
-				options: STATUSES,
-				default: '',
+				displayName: 'Filters',
+				name: 'filters',
+				type: 'collection',
+				placeholder: 'Add Filter',
+				default: {},
 				displayOptions: { show: { resource: ['document'], operation: ['getAll'] } },
+				options: [
+					{
+						displayName: 'Status',
+						name: 'status',
+						type: 'options',
+						options: STATUSES,
+						default: '',
+					},
+				],
 			},
 			{
 				displayName: 'Limit',
@@ -185,8 +203,9 @@ export class Findest implements INodeType {
 					if (buffer.length > 25 * 1024 * 1024) {
 						throw new NodeOperationError(this.getNode(), 'The file is larger than 25 MB, the Findest limit', { itemIndex: i });
 					}
-					const fileName = (this.getNodeParameter('fileName', i) as string) || binary.fileName || 'document.pdf';
-					const ruleId = this.getNodeParameter('ruleId', i) as string;
+					const extra = this.getNodeParameter('additionalFields', i) as IDataObject;
+					const fileName = (extra.fileName as string) || binary.fileName || 'document.pdf';
+					const ruleId = extra.ruleId as string | undefined;
 					const body: IDataObject = {
 						filename: fileName,
 						mime_type: binary.mimeType,
@@ -200,7 +219,7 @@ export class Findest implements INodeType {
 					const res = await findestRequest.call(this, 'GET', `/documents/${encodeURIComponent(id)}`);
 					out.push({ json: res.document as IDataObject, pairedItem: { item: i } });
 				} else if (operation === 'getAll') {
-					const status = this.getNodeParameter('status', i) as string;
+					const status = (this.getNodeParameter('filters', i) as IDataObject).status;
 					const limit = this.getNodeParameter('limit', i) as number;
 					const qs: IDataObject = { limit };
 					if (status) qs.status = status;

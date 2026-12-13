@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-findest",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n nodes for Findest: trigger on every email attachment Findest archives, and send any file to Findest to be classified by AI and filed in Google Drive, OneDrive or Dropbox.",
 	"license": "MIT",
 	"homepage": "https://findest.site/api",
